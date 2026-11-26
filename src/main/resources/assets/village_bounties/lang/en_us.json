@@ -1,0 +1,13 @@
+{
+  "itemGroup.village_bounties": "Example Mod Tab",
+  "block.village_bounties.example_block": "Example Block",
+  "item.village_bounties.example_item": "Example Item",
+
+  "village_bounties.configuration.title": "Village Bounties Configs",
+  "village_bounties.configuration.section.village_bounties.common.toml": "Village Bounties Configs",
+  "village_bounties.configuration.section.village_bounties.common.toml.title": "Village Bounties Configs",
+  "village_bounties.configuration.items": "Item List",
+  "village_bounties.configuration.logDirtBlock": "Log Dirt Block",
+  "village_bounties.configuration.magicNumberIntroduction": "Magic Number Text",
+  "village_bounties.configuration.magicNumber": "Magic Number"
+}
