@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "village_bounties:block/guild_shop"
+    },
+    "facing=east": {
+      "model": "village_bounties:block/guild_shop",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "village_bounties:block/guild_shop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "village_bounties:block/guild_shop",
+      "y": 270
+    }
+  }
+}
