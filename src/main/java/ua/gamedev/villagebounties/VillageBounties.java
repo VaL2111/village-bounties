@@ -7,6 +7,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
+import ua.gamedev.villagebounties.registry.ModAttachments;
 import ua.gamedev.villagebounties.registry.ModBlocks;
 import ua.gamedev.villagebounties.registry.ModCreativeTabs;
 import ua.gamedev.villagebounties.registry.ModItems;
@@ -19,9 +20,14 @@ public class VillageBounties {
     public VillageBounties(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
+        // --- Core & Backend Registries (Bakhmatskyi) ---
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
+        ModAttachments.register(modEventBus);
+
+        // --- Content & UI Registries (Osadchuk) ---
+        // ModDataComponents, ModUtilityItems, ModMenus will be wired here
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
