@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "village_bounties:block/bounty_board"
+    },
+    "facing=east": {
+      "model": "village_bounties:block/bounty_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "village_bounties:block/bounty_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "village_bounties:block/bounty_board",
+      "y": 270
+    }
+  }
+}

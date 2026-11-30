@@ -1,0 +1,16 @@
+{
+  "itemGroup.village_bounties": "Контракти Поселень",
+  "block.village_bounties.bounty_board": "Дошка контрактів",
+  "block.village_bounties.guild_shop": "Крамниця інтенданта",
+  "item.village_bounties.guild_seal": "Печатка гільдії",
+
+  "message.village_bounties.bounty_board.placeholder": "Дошка контрактів: незабаром тут відкриється вікно завдань.",
+  "message.village_bounties.guild_shop.placeholder": "Крамниця інтенданта: незабаром тут відкриється магазин гільдії.",
+
+  "village_bounties.configuration.title": "Налаштування Village Bounties",
+  "village_bounties.configuration.section.village_bounties.local.toml": "Параметри Village Bounties",
+  "village_bounties.configuration.section.village_bounties.local.toml.title": "Параметри Village Bounties",
+  "village_bounties.configuration.boardPoolSize": "Кількість контрактів на дошці",
+  "village_bounties.configuration.boardRotationTicks": "Інтервал оновлення дошки (у тіках)",
+  "village_bounties.configuration.maxActiveBounties": "Максимум активних контрактів"
+}
