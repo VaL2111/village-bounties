@@ -4,6 +4,35 @@
   "block.village_bounties.guild_shop": "Крамниця інтенданта",
   "item.village_bounties.guild_seal": "Печатка гільдії",
 
+  "item.village_bounties.wardens_horn": "Ріг Вартового",
+  "item.village_bounties.quartermasters_satchel": "Підсумок Інтенданта",
+  "item.village_bounties.trackers_compass": "Компас Слідопита",
+  "item.village_bounties.guild_recall_medallion": "Амулет Повернення Гільдії",
+
+  "tooltip.village_bounties.wardens_horn.desc": "Утримуйте ПКМ, щоб підсвітити ворожих мобів у радіусі 32 блоків.",
+  "tooltip.village_bounties.quartermasters_satchel.desc": "Переносна сумка на 18 слотів для трофеїв, печаток і припасів.",
+  "tooltip.village_bounties.trackers_compass.desc": "Shift + ПКМ перемикає пошук між поселенням і ціллю контракту.",
+  "tooltip.village_bounties.trackers_compass.mode": "Режим пошуку: %s",
+  "tooltip.village_bounties.trackers_compass.mode.village": "Поселення",
+  "tooltip.village_bounties.trackers_compass.mode.bounty_target": "Ціль контракту",
+  "tooltip.village_bounties.guild_recall_medallion.desc": "Shift + ПКМ по Дошці для прив'язки; 3 с концентрації для повернення.",
+  "tooltip.village_bounties.guild_recall_medallion.bound": "Прив'язана дошка: [%s, %s, %s]",
+  "tooltip.village_bounties.guild_recall_medallion.unbound": "Не прив'язано",
+
+  "guild_rank.village_bounties.d": "Ранг D — Новачок",
+  "guild_rank.village_bounties.c": "Ранг C — Слідопит",
+  "guild_rank.village_bounties.b": "Ранг B — Ветеран",
+  "guild_rank.village_bounties.a": "Ранг A — Майстер Гільдії",
+
+  "bounty_type.village_bounties.hunt": "Полювання",
+  "bounty_type.village_bounties.delivery": "Постачання",
+
+  "bounty_condition.village_bounties.none": "Без особливих умов",
+  "bounty_condition.village_bounties.night_only": "Тільки вночі",
+  "bounty_condition.village_bounties.rain_or_thunder": "Під час дощу або грози",
+  "bounty_condition.village_bounties.nether_only": "У Незері",
+  "bounty_condition.village_bounties.ranged_weapon": "Дальній бій",
+
   "message.village_bounties.bounty_board.placeholder": "Дошка контрактів: незабаром тут відкриється вікно завдань.",
   "message.village_bounties.guild_shop.placeholder": "Крамниця інтенданта: незабаром тут відкриється магазин гільдії.",
 
