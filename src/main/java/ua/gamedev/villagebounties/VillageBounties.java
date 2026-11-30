@@ -10,7 +10,9 @@ import org.slf4j.Logger;
 import ua.gamedev.villagebounties.registry.ModAttachments;
 import ua.gamedev.villagebounties.registry.ModBlocks;
 import ua.gamedev.villagebounties.registry.ModCreativeTabs;
+import ua.gamedev.villagebounties.registry.ModDataComponents;
 import ua.gamedev.villagebounties.registry.ModItems;
+import ua.gamedev.villagebounties.registry.ModUtilityItems;
 
 @Mod(VillageBounties.MODID)
 public class VillageBounties {
@@ -27,7 +29,8 @@ public class VillageBounties {
         ModAttachments.register(modEventBus);
 
         // --- Content & UI Registries (Osadchuk) ---
-        // ModDataComponents, ModUtilityItems, ModMenus will be wired here
+        ModDataComponents.register(modEventBus);
+        ModUtilityItems.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }

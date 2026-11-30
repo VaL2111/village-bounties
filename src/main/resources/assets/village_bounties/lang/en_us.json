@@ -4,6 +4,35 @@
   "block.village_bounties.guild_shop": "Quartermaster's Shop",
   "item.village_bounties.guild_seal": "Guild Seal",
 
+  "item.village_bounties.wardens_horn": "Warden's Hunting Horn",
+  "item.village_bounties.quartermasters_satchel": "Quartermaster's Satchel",
+  "item.village_bounties.trackers_compass": "Tracker's Compass",
+  "item.village_bounties.guild_recall_medallion": "Guild Recall Medallion",
+
+  "tooltip.village_bounties.wardens_horn.desc": "Hold Right-Click to highlight nearby hostile mobs within 32 blocks.",
+  "tooltip.village_bounties.quartermasters_satchel.desc": "Portable 18-slot guild pouch for trophies, seals, and supplies.",
+  "tooltip.village_bounties.trackers_compass.desc": "Sneak + Right-Click to switch tracking between villages and hunt targets.",
+  "tooltip.village_bounties.trackers_compass.mode": "Tracking Mode: %s",
+  "tooltip.village_bounties.trackers_compass.mode.village": "Settlement",
+  "tooltip.village_bounties.trackers_compass.mode.bounty_target": "Contract Target",
+  "tooltip.village_bounties.guild_recall_medallion.desc": "Sneak + Right-Click a Bounty Board to bind; channel for 3s to recall.",
+  "tooltip.village_bounties.guild_recall_medallion.bound": "Bound Board: [%s, %s, %s]",
+  "tooltip.village_bounties.guild_recall_medallion.unbound": "Unbound",
+
+  "guild_rank.village_bounties.d": "Rank D — Novice",
+  "guild_rank.village_bounties.c": "Rank C — Tracker",
+  "guild_rank.village_bounties.b": "Rank B — Veteran",
+  "guild_rank.village_bounties.a": "Rank A — Guild Master",
+
+  "bounty_type.village_bounties.hunt": "Hunt",
+  "bounty_type.village_bounties.delivery": "Delivery",
+
+  "bounty_condition.village_bounties.none": "Standard",
+  "bounty_condition.village_bounties.night_only": "At Night",
+  "bounty_condition.village_bounties.rain_or_thunder": "During Rain or Storm",
+  "bounty_condition.village_bounties.nether_only": "In the Nether",
+  "bounty_condition.village_bounties.ranged_weapon": "Ranged Weapon Only",
+
   "message.village_bounties.bounty_board.placeholder": "Bounty Board: contract list will open here soon.",
   "message.village_bounties.guild_shop.placeholder": "Quartermaster's Shop: guild store will open here soon.",
 
