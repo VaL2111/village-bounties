@@ -22,6 +22,8 @@ import ua.gamedev.villagebounties.registry.ModAttachments;
 import ua.gamedev.villagebounties.registry.ModBlocks;
 import ua.gamedev.villagebounties.registry.ModItems;
 import ua.gamedev.villagebounties.registry.ModMenus;
+import ua.gamedev.villagebounties.shop.GuildShopCatalog;
+import ua.gamedev.villagebounties.shop.GuildShopOffer;
 
 public class GuildShopMenu extends AbstractContainerMenu {
     public record ShopOfferView(
@@ -53,9 +55,19 @@ public class GuildShopMenu extends AbstractContainerMenu {
             sealCost = Math.max(1, sealCost);
         }
 
+        public static ShopOfferView fromCatalogOffer(GuildShopOffer offer) {
+            return new ShopOfferView(
+                    offer.offerId(),
+                    offer.itemId(),
+                    offer.count(),
+                    offer.requiredRank(),
+                    offer.sealCost()
+            );
+        }
+
         public ItemStack createPreviewStack() {
             return BuiltInRegistries.ITEM.getOptional(this.itemId)
-                    .map(item -> new ItemStack(item, this.count))
+                    .map(item -> new ItemStack(item, Math.min(this.count, item.getDefaultMaxStackSize())))
                     .orElseGet(() -> new ItemStack(Items.BARRIER, this.count));
         }
 
@@ -64,79 +76,13 @@ public class GuildShopMenu extends AbstractContainerMenu {
         }
     }
 
-    private static final List<ShopOfferView> DEFAULT_OFFERS = List.of(
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "ration_bread"),
-                    Identifier.withDefaultNamespace("bread"),
-                    8,
-                    GuildRank.D,
-                    2
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "torch_bundle"),
-                    Identifier.withDefaultNamespace("torch"),
-                    16,
-                    GuildRank.D,
-                    2
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "hunter_arrows"),
-                    Identifier.withDefaultNamespace("arrow"),
-                    16,
-                    GuildRank.D,
-                    3
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "expedition_steak"),
-                    Identifier.withDefaultNamespace("cooked_beef"),
-                    6,
-                    GuildRank.D,
-                    4
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "golden_apple_provision"),
-                    Identifier.withDefaultNamespace("golden_apple"),
-                    1,
-                    GuildRank.D,
-                    8
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "wardens_horn"),
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "wardens_horn"),
-                    1,
-                    GuildRank.C,
-                    12
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "quartermasters_satchel"),
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "quartermasters_satchel"),
-                    1,
-                    GuildRank.C,
-                    18
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "trackers_compass"),
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "trackers_compass"),
-                    1,
-                    GuildRank.B,
-                    28
-            ),
-            new ShopOfferView(
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "guild_recall_medallion"),
-                    Identifier.fromNamespaceAndPath(VillageBounties.MODID, "guild_recall_medallion"),
-                    1,
-                    GuildRank.A,
-                    45
-            )
-    );
-
     private final Player player;
     private final ContainerLevelAccess access;
     private final BlockPos shopPos;
     private final List<ShopOfferView> offers;
 
     public GuildShopMenu(int containerId, Inventory playerInventory) {
-        this(containerId, playerInventory, ContainerLevelAccess.NULL, BlockPos.ZERO, DEFAULT_OFFERS);
+        this(containerId, playerInventory, BlockPos.ZERO);
     }
 
     public GuildShopMenu(int containerId, Inventory playerInventory, BlockPos shopPos) {
@@ -147,7 +93,7 @@ public class GuildShopMenu extends AbstractContainerMenu {
                         ? ContainerLevelAccess.NULL
                         : ContainerLevelAccess.create(playerInventory.player.level(), shopPos),
                 shopPos,
-                DEFAULT_OFFERS
+                defaultOffers()
         );
     }
 
@@ -174,7 +120,7 @@ public class GuildShopMenu extends AbstractContainerMenu {
             RegistryFriendlyByteBuf buf
     ) {
         BlockPos pos = BlockPos.STREAM_CODEC.decode(buf);
-        return new GuildShopMenu(containerId, playerInventory, ContainerLevelAccess.NULL, pos, DEFAULT_OFFERS);
+        return new GuildShopMenu(containerId, playerInventory, ContainerLevelAccess.NULL, pos, defaultOffers());
     }
 
     public static void writeMenuData(RegistryFriendlyByteBuf buf, BlockPos shopPos) {
@@ -182,7 +128,9 @@ public class GuildShopMenu extends AbstractContainerMenu {
     }
 
     public static List<ShopOfferView> defaultOffers() {
-        return DEFAULT_OFFERS;
+        return GuildShopCatalog.allOffers().stream()
+                .map(ShopOfferView::fromCatalogOffer)
+                .toList();
     }
 
     public Player player() {

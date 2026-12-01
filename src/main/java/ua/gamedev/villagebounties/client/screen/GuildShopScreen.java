@@ -16,11 +16,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import ua.gamedev.villagebounties.VillageBounties;
 import ua.gamedev.villagebounties.data.GuildRank;
 import ua.gamedev.villagebounties.data.PlayerGuildData;
 import ua.gamedev.villagebounties.menu.GuildShopMenu;
 import ua.gamedev.villagebounties.menu.GuildShopMenu.ShopOfferView;
+import ua.gamedev.villagebounties.network.BuyShopItemPayload;
 import ua.gamedev.villagebounties.registry.ModItems;
 
 public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
@@ -206,13 +208,8 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
         }
     }
 
-    // Stage 3.2 hook: sends BuyShopItemPayload(menu.shopPos(), offer.offerId())
     protected void onBuyOffer(ShopOfferView offer) {
-        if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.sendOverlayMessage(
-                    Component.translatable("message.village_bounties.network_pending")
-            );
-        }
+        ClientPacketDistributor.sendToServer(new BuyShopItemPayload(this.menu.shopPos(), offer.offerId()));
     }
 
     @Override
@@ -242,7 +239,6 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
         GuildRank rank = guildData.rank();
         int playerSeals = this.menu.countPlayerSeals();
 
-        // Rank badge pill
         String rankTag = "[" + rank.id().toUpperCase() + "]";
         int rankX = this.leftPos + 150;
         graphics.fill(rankX, this.topPos + 6, rankX + 26, this.topPos + 22, 0xFF1A2921);
@@ -255,7 +251,6 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
                 BountyBoardScreen.rankAccentColor(rank)
         );
 
-        // Live Guild Seal balance box
         int sealBoxX = this.leftPos + 180;
         int sealBoxW = 58;
         graphics.fill(sealBoxX, this.topPos + 6, sealBoxX + sealBoxW, this.topPos + 22, 0xFF23180F);
@@ -357,13 +352,11 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
         int boxX = this.leftPos + DETAIL_X;
         int boxY = this.topPos + DETAIL_Y;
 
-        // Pedestal icon slot
         graphics.fill(boxX + 6, boxY + 6, boxX + 28, boxY + 28, 0xFF1A2921);
         graphics.outline(boxX + 6, boxY + 6, 22, 22, 0xFFD4A445);
         graphics.fakeItem(stack, boxX + 9, boxY + 9);
         graphics.itemDecorations(this.font, stack, boxX + 9, boxY + 9);
 
-        // Item name & quantity
         String titleLine = stack.getHoverName().getString();
         List<FormattedCharSequence> nameLines = this.font.split(Component.literal(titleLine), DETAIL_WIDTH - 36);
         for (int i = 0; i < Math.min(2, nameLines.size()); i++) {
@@ -372,14 +365,12 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
 
         graphics.horizontalLine(boxX + 6, boxX + DETAIL_WIDTH - 7, boxY + 31, 0xFF456654);
 
-        // Description text
         Component desc = resolveOfferDescription(offer);
         List<FormattedCharSequence> descLines = this.font.split(desc, DETAIL_WIDTH - 12);
         for (int i = 0; i < Math.min(4, descLines.size()); i++) {
             graphics.text(this.font, descLines.get(i), boxX + 6, boxY + 35 + i * 9, 0xFFC5D4C9, false);
         }
 
-        // Rank & Seal cost footer box
         int costBoxY = boxY + 75;
         graphics.fill(boxX + 5, costBoxY, boxX + DETAIL_WIDTH - 5, costBoxY + 32, 0xFF192820);
         graphics.outline(boxX + 5, costBoxY, DETAIL_WIDTH - 10, 32, 0xFF456654);
@@ -427,7 +418,6 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
     protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         super.extractTooltip(graphics, mouseX, mouseY);
 
-        // Rank & Seal header tooltip
         if (isHovering(150, 6, 88, 16, mouseX, mouseY)) {
             PlayerGuildData data = this.menu.playerGuildData();
             List<Component> tip = new ArrayList<>();
@@ -444,7 +434,6 @@ public class GuildShopScreen extends AbstractContainerScreen<GuildShopMenu> {
             return;
         }
 
-        // Showcase item tooltip
         Optional<ShopOfferView> offerOpt = getSelectedOffer();
         if (offerOpt.isPresent()) {
             ShopOfferView offer = offerOpt.get();
