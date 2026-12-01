@@ -1,20 +1,14 @@
 package ua.gamedev.villagebounties.block;
 
-import io.netty.buffer.Unpooled;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,16 +21,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.network.connection.ConnectionType;
 import org.jspecify.annotations.Nullable;
-import ua.gamedev.villagebounties.VillageBounties;
 import ua.gamedev.villagebounties.block.entity.BountyBoardBlockEntity;
+import ua.gamedev.villagebounties.menu.BountyBoardMenu;
 import ua.gamedev.villagebounties.registry.ModBlockEntities;
 
 public class BountyBoardBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    private static final Identifier BOUNTY_BOARD_MENU_ID =
-            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "bounty_board");
-
     public BountyBoardBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -82,41 +72,47 @@ public class BountyBoardBlock extends HorizontalDirectionalBlock implements Enti
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             if (level.getBlockEntity(pos) instanceof BountyBoardBlockEntity board) {
                 board.ensureInitialized(level);
-            }
 
-            Optional<MenuType<?>> menuTypeOpt = BuiltInRegistries.MENU.getOptional(BOUNTY_BOARD_MENU_ID);
-            if (menuTypeOpt.isPresent()) {
-                MenuType<?> menuType = menuTypeOpt.get();
+                ContainerData liveRotationData = new ContainerData() {
+                    @Override
+                    public int get(int index) {
+                        if (index == BountyBoardMenu.DATA_SECONDS_UNTIL_ROTATION) {
+                            return Math.clamp(board.secondsUntilNextRotation(level.getGameTime()), 0, Short.MAX_VALUE);
+                        }
+                        return 0;
+                    }
+
+                    @Override
+                    public void set(int index, int value) {
+                    }
+
+                    @Override
+                    public int getCount() {
+                        return BountyBoardMenu.DATA_COUNT;
+                    }
+                };
+
+                int ticksUntilRotation = (int) Math.min(
+                        Integer.MAX_VALUE,
+                        board.ticksUntilNextRotation(level.getGameTime())
+                );
+
                 serverPlayer.openMenu(
                         new SimpleMenuProvider(
-                                (containerId, inv, p) -> createMenuWithBlockPos(menuType, containerId, inv, level, pos),
+                                (containerId, inv, p) -> new BountyBoardMenu(
+                                        containerId,
+                                        inv,
+                                        ContainerLevelAccess.create(level, pos),
+                                        pos,
+                                        board.contracts(),
+                                        liveRotationData
+                                ),
                                 Component.translatable("block.village_bounties.bounty_board")
                         ),
-                        pos
-                );
-            } else {
-                serverPlayer.sendOverlayMessage(
-                        Component.translatable("message.village_bounties.bounty_board.placeholder")
+                        buf -> BountyBoardMenu.writeMenuData(buf, pos, board.contracts(), ticksUntilRotation)
                 );
             }
         }
         return InteractionResult.SUCCESS;
-    }
-
-    private static AbstractContainerMenu createMenuWithBlockPos(
-            MenuType<?> menuType,
-            int containerId,
-            Inventory inventory,
-            Level level,
-            BlockPos pos
-    ) {
-        RegistryFriendlyByteBuf buf =
-                new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(), ConnectionType.NEOFORGE);
-        try {
-            buf.writeBlockPos(pos);
-            return menuType.create(containerId, inventory, buf);
-        } finally {
-            buf.release();
-        }
     }
 }
