@@ -1,10 +1,20 @@
 package ua.gamedev.villagebounties.block;
 
+import io.netty.buffer.Unpooled;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -13,8 +23,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import ua.gamedev.villagebounties.VillageBounties;
 
 public class GuildShopBlock extends HorizontalDirectionalBlock {
+    private static final Identifier GUILD_SHOP_MENU_ID =
+            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "guild_shop");
+
     public GuildShopBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -38,10 +53,40 @@ public class GuildShopBlock extends HorizontalDirectionalBlock {
             Player player,
             BlockHitResult hitResult
     ) {
-        if (!level.isClientSide()) {
-            // Stage 3 hook: will open GuildShopMenu with reputation-gated catalog
-            player.sendOverlayMessage(Component.translatable("message.village_bounties.guild_shop.placeholder"));
+        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+            Optional<MenuType<?>> menuTypeOpt = BuiltInRegistries.MENU.getOptional(GUILD_SHOP_MENU_ID);
+            if (menuTypeOpt.isPresent()) {
+                MenuType<?> menuType = menuTypeOpt.get();
+                serverPlayer.openMenu(
+                        new SimpleMenuProvider(
+                                (containerId, inv, p) -> createMenuWithBlockPos(menuType, containerId, inv, level, pos),
+                                Component.translatable("block.village_bounties.guild_shop")
+                        ),
+                        pos
+                );
+            } else {
+                serverPlayer.sendOverlayMessage(
+                        Component.translatable("message.village_bounties.guild_shop.placeholder")
+                );
+            }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static AbstractContainerMenu createMenuWithBlockPos(
+            MenuType<?> menuType,
+            int containerId,
+            Inventory inventory,
+            Level level,
+            BlockPos pos
+    ) {
+        RegistryFriendlyByteBuf buf =
+                new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(), ConnectionType.NEOFORGE);
+        try {
+            buf.writeBlockPos(pos);
+            return menuType.create(containerId, inventory, buf);
+        } finally {
+            buf.release();
+        }
     }
 }
