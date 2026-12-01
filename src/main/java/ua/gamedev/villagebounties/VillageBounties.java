@@ -13,6 +13,7 @@ import ua.gamedev.villagebounties.registry.ModBlocks;
 import ua.gamedev.villagebounties.registry.ModCreativeTabs;
 import ua.gamedev.villagebounties.registry.ModDataComponents;
 import ua.gamedev.villagebounties.registry.ModItems;
+import ua.gamedev.villagebounties.registry.ModMenus;
 import ua.gamedev.villagebounties.registry.ModUtilityItems;
 
 @Mod(VillageBounties.MODID)
@@ -33,6 +34,7 @@ public class VillageBounties {
         // --- Content & UI Registries (Osadchuk) ---
         ModDataComponents.register(modEventBus);
         ModUtilityItems.register(modEventBus);
+        ModMenus.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
