@@ -8,6 +8,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 import ua.gamedev.villagebounties.registry.ModAttachments;
+import ua.gamedev.villagebounties.registry.ModBlockEntities;
 import ua.gamedev.villagebounties.registry.ModBlocks;
 import ua.gamedev.villagebounties.registry.ModCreativeTabs;
 import ua.gamedev.villagebounties.registry.ModDataComponents;
@@ -27,6 +28,7 @@ public class VillageBounties {
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModAttachments.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
 
         // --- Content & UI Registries (Osadchuk) ---
         ModDataComponents.register(modEventBus);
