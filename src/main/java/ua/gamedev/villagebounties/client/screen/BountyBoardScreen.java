@@ -18,6 +18,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import ua.gamedev.villagebounties.VillageBounties;
 import ua.gamedev.villagebounties.bounty.ActiveBounty;
 import ua.gamedev.villagebounties.bounty.BountyCondition;
@@ -26,6 +27,9 @@ import ua.gamedev.villagebounties.bounty.BountyType;
 import ua.gamedev.villagebounties.data.GuildRank;
 import ua.gamedev.villagebounties.data.PlayerGuildData;
 import ua.gamedev.villagebounties.menu.BountyBoardMenu;
+import ua.gamedev.villagebounties.network.AbandonBountyPayload;
+import ua.gamedev.villagebounties.network.AcceptBountyPayload;
+import ua.gamedev.villagebounties.network.ClaimBountyPayload;
 import ua.gamedev.villagebounties.registry.ModItems;
 
 public class BountyBoardScreen extends AbstractContainerScreen<BountyBoardMenu> {
@@ -281,31 +285,18 @@ public class BountyBoardScreen extends AbstractContainerScreen<BountyBoardMenu> 
         }
     }
 
-    // Stage 3.2 hook: sends AcceptBountyPayload(menu.boardPos(), contract.contractId())
     protected void onAcceptContract(BountyContract contract) {
-        if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.sendOverlayMessage(
-                    Component.translatable("message.village_bounties.network_pending")
-            );
-        }
+        ClientPacketDistributor.sendToServer(new AcceptBountyPayload(this.menu.boardPos(), contract.contractId()));
     }
 
-    // Stage 3.2 hook: sends ClaimBountyPayload(menu.boardPos(), active.contract().contractId())
     protected void onClaimContract(ActiveBounty active) {
-        if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.sendOverlayMessage(
-                    Component.translatable("message.village_bounties.network_pending")
-            );
-        }
+        ClientPacketDistributor.sendToServer(
+                new ClaimBountyPayload(this.menu.boardPos(), active.contract().contractId())
+        );
     }
 
-    // Stage 3.2 hook: sends AbandonBountyPayload(active.contract().contractId())
     protected void onAbandonContract(ActiveBounty active) {
-        if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.sendOverlayMessage(
-                    Component.translatable("message.village_bounties.network_pending")
-            );
-        }
+        ClientPacketDistributor.sendToServer(new AbandonBountyPayload(active.contract().contractId()));
     }
 
     @Override
