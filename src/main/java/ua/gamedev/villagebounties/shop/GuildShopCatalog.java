@@ -34,6 +34,17 @@ public final class GuildShopCatalog {
     private static final Map<Identifier, GuildShopOffer> OFFERS_BY_ID = ALL_OFFERS.stream()
             .collect(Collectors.toUnmodifiableMap(GuildShopOffer::offerId, Function.identity()));
 
+    private static final Map<Identifier, GuildShopOffer> LEGACY_ALIASES = Map.of(
+            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "ration_bread"),
+            vanillaOffer("ration_bread", "bread", 8, GuildRank.D, 2),
+            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "hunter_arrows"),
+            vanillaOffer("hunter_arrows", "arrow", 16, GuildRank.D, 3),
+            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "expedition_steak"),
+            vanillaOffer("expedition_steak", "cooked_beef", 6, GuildRank.D, 4),
+            Identifier.fromNamespaceAndPath(VillageBounties.MODID, "golden_apple_provision"),
+            vanillaOffer("golden_apple_provision", "golden_apple", 1, GuildRank.D, 8)
+    );
+
     private GuildShopCatalog() {
     }
 
@@ -42,7 +53,11 @@ public final class GuildShopCatalog {
     }
 
     public static Optional<GuildShopOffer> findOffer(Identifier offerId) {
-        return Optional.ofNullable(OFFERS_BY_ID.get(offerId));
+        GuildShopOffer primary = OFFERS_BY_ID.get(offerId);
+        if (primary != null) {
+            return Optional.of(primary);
+        }
+        return Optional.ofNullable(LEGACY_ALIASES.get(offerId));
     }
 
     public static List<GuildShopOffer> offersForRank(GuildRank rank) {
