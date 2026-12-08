@@ -42,9 +42,9 @@ public class VillageBounties {
     private void commonSetup(FMLCommonSetupEvent event) {
         LOGGER.info(
                 "Village Bounties initialized (poolSize={}, rotationTicks={}, maxActive={})",
-                Config.BOARD_POOL_SIZE.getAsInt(),
-                Config.BOARD_ROTATION_TICKS.getAsInt(),
-                Config.MAX_ACTIVE_BOUNTIES.getAsInt()
+                Config.boardPoolSize(),
+                Config.boardRotationTicks(),
+                Config.maxActiveBounties()
         );
     }
 }

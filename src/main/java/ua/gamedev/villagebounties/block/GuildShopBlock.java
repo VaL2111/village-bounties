@@ -10,6 +10,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -17,14 +18,31 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import ua.gamedev.villagebounties.menu.GuildShopMenu;
 import ua.gamedev.villagebounties.menu.GuildShopMenu.ShopOfferView;
-import ua.gamedev.villagebounties.shop.GuildShopCatalog;
 
 public class GuildShopBlock extends HorizontalDirectionalBlock {
+    private static final VoxelShape COUNTER_SHAPE = Shapes.or(
+            Block.box(1.0D, 0.0D, 1.0D, 15.0D, 11.0D, 15.0D),
+            Block.box(0.0D, 11.0D, 0.0D, 16.0D, 14.0D, 16.0D)
+    );
+
     public GuildShopBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected VoxelShape getShape(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            CollisionContext context
+    ) {
+        return COUNTER_SHAPE;
     }
 
     @Override
@@ -46,30 +64,26 @@ public class GuildShopBlock extends HorizontalDirectionalBlock {
             BlockHitResult hitResult
     ) {
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-            List<ShopOfferView> catalogViews = GuildShopCatalog.allOffers().stream()
-                    .map(offer -> new ShopOfferView(
-                            offer.offerId(),
-                            offer.itemId(),
-                            offer.count(),
-                            offer.requiredRank(),
-                            offer.sealCost()
-                    ))
-                    .toList();
-
-            serverPlayer.openMenu(
-                    new SimpleMenuProvider(
-                            (containerId, inv, p) -> new GuildShopMenu(
-                                    containerId,
-                                    inv,
-                                    ContainerLevelAccess.create(level, pos),
-                                    pos,
-                                    catalogViews
-                            ),
-                            Component.translatable("block.village_bounties.guild_shop")
-                    ),
-                    buf -> GuildShopMenu.writeMenuData(buf, pos)
-            );
+            openShopMenu(serverPlayer, level, pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    public static void openShopMenu(ServerPlayer serverPlayer, Level level, BlockPos pos) {
+        List<ShopOfferView> catalogViews = GuildShopMenu.defaultOffers();
+
+        serverPlayer.openMenu(
+                new SimpleMenuProvider(
+                        (containerId, inv, p) -> new GuildShopMenu(
+                                containerId,
+                                inv,
+                                ContainerLevelAccess.create(level, pos),
+                                pos,
+                                catalogViews
+                        ),
+                        Component.translatable("block.village_bounties.guild_shop")
+                ),
+                buf -> GuildShopMenu.writeMenuData(buf, pos)
+        );
     }
 }

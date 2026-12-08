@@ -12,6 +12,7 @@ import java.util.UUID;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import ua.gamedev.villagebounties.Config;
 import ua.gamedev.villagebounties.data.GuildRank;
 
 public final class BountyGenerator {
@@ -48,8 +49,12 @@ public final class BountyGenerator {
                     ? 0.5F
                     : (float) (rolledCount - this.minCount) / (float) (this.maxCount - this.minCount);
 
-            int repReward = Math.round(Mth.lerp(factor, this.minReputation, this.maxReputation));
-            int sealReward = Math.round(Mth.lerp(factor, this.minSeals, this.maxSeals));
+            int repReward = Config.scaleReputationReward(
+                    Math.round(Mth.lerp(factor, this.minReputation, this.maxReputation))
+            );
+            int sealReward = Config.scaleSealReward(
+                    Math.round(Mth.lerp(factor, this.minSeals, this.maxSeals))
+            );
 
             UUID contractId = new UUID(random.nextLong(), random.nextLong());
             return new BountyContract(
@@ -69,9 +74,11 @@ public final class BountyGenerator {
             // Rank D (Novice: 0-99 rep) -> +15..25 Rep, 1-2 Seals
             hunt("d_zombie_patrol", GuildRank.D, "zombie", 6, 10, BountyCondition.NONE, 15, 22, 1, 2),
             hunt("d_spider_night", GuildRank.D, "spider", 6, 10, BountyCondition.NIGHT_ONLY, 18, 25, 1, 2),
+            hunt("d_husk_arid", GuildRank.D, "husk", 5, 8, BountyCondition.NONE, 16, 24, 1, 2),
             delivery("d_wheat_harvest", GuildRank.D, "wheat", 20, 32, 15, 22, 1, 2),
             delivery("d_oak_timber", GuildRank.D, "oak_log", 24, 32, 16, 24, 1, 2),
             delivery("d_coal_fuel", GuildRank.D, "coal", 16, 24, 15, 23, 1, 2),
+            delivery("d_carrot_provisions", GuildRank.D, "carrot", 20, 32, 15, 22, 1, 2),
 
             // Rank C (Tracker: 100-299 rep) -> +30..50 Rep, 3-5 Seals
             hunt("c_skeleton_night", GuildRank.C, "skeleton", 8, 12, BountyCondition.NIGHT_ONLY, 32, 48, 3, 5),
@@ -80,6 +87,7 @@ public final class BountyGenerator {
             hunt("c_skeleton_archery", GuildRank.C, "skeleton", 6, 10, BountyCondition.RANGED_WEAPON, 34, 48, 3, 5),
             delivery("c_emerald_tribute", GuildRank.C, "emerald", 4, 6, 32, 46, 3, 5),
             delivery("c_iron_ingots", GuildRank.C, "iron_ingot", 12, 20, 30, 45, 3, 5),
+            delivery("c_leather_gear", GuildRank.C, "leather", 8, 14, 32, 46, 3, 5),
 
             // Rank B (Veteran: 300-699 rep) -> +60..90 Rep, 6-10 Seals
             hunt("b_pillager_raiders", GuildRank.B, "pillager", 4, 7, BountyCondition.NONE, 60, 82, 6, 9),

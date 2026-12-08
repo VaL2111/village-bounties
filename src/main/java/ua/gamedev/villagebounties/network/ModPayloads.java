@@ -113,7 +113,7 @@ public final class ModPayloads {
             return false;
         }
 
-        int maxActive = Config.MAX_ACTIVE_BOUNTIES.getAsInt();
+        int maxActive = Config.maxActiveBounties();
         if (!data.canAcceptMore(maxActive)) {
             player.sendOverlayMessage(
                     Component.translatable("message.village_bounties.bounty_limit_reached")

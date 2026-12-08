@@ -16,6 +16,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.jspecify.annotations.Nullable;
 import ua.gamedev.villagebounties.VillageBounties;
@@ -23,6 +24,7 @@ import ua.gamedev.villagebounties.bounty.ActiveBounty;
 import ua.gamedev.villagebounties.bounty.BountyCondition;
 import ua.gamedev.villagebounties.bounty.BountyContract;
 import ua.gamedev.villagebounties.bounty.BountyType;
+import ua.gamedev.villagebounties.bounty.GuildRecallHelper;
 import ua.gamedev.villagebounties.data.PlayerGuildData;
 import ua.gamedev.villagebounties.registry.ModAttachments;
 
@@ -78,6 +80,15 @@ public final class BountyEventHandler {
 
         if (anyChanged) {
             killer.setData(ModAttachments.PLAYER_GUILD_DATA, data.withUpdatedBounties(updatedList));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDamagePost(LivingDamageEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && !player.level().isClientSide()
+                && event.getInflictedDamage() > 0.0F) {
+            GuildRecallHelper.interruptActiveRecallOnDamage(player);
         }
     }
 
