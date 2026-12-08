@@ -29,6 +29,7 @@ public class BountyBoardBlockEntity extends BlockEntity {
     private final List<BountyContract> contracts = new ArrayList<>();
     private long nextRotationGameTime = -1L;
     private boolean initialized = false;
+    private boolean customSchedulePinned = false;
 
     public BountyBoardBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.BOUNTY_BOARD.get(), pos, blockState);
@@ -39,7 +40,7 @@ public class BountyBoardBlockEntity extends BlockEntity {
             return;
         }
         long gameTime = level.getGameTime();
-        if (!board.initialized || board.nextRotationGameTime < 0L || gameTime >= board.nextRotationGameTime) {
+        if (board.needsRotation(gameTime)) {
             board.rotateContracts(level, gameTime);
         }
     }
@@ -49,21 +50,40 @@ public class BountyBoardBlockEntity extends BlockEntity {
             return;
         }
         long gameTime = level.getGameTime();
-        if (!this.initialized || this.nextRotationGameTime < 0L || gameTime >= this.nextRotationGameTime) {
+        if (needsRotation(gameTime)) {
             rotateContracts(level, gameTime);
         }
     }
 
+    private boolean needsRotation(long currentGameTime) {
+        if (!this.initialized || this.nextRotationGameTime < 0L || currentGameTime >= this.nextRotationGameTime) {
+            return true;
+        }
+        // Guard against stale timestamps saved inside Jigsaw structure NBT templates
+        if (!this.customSchedulePinned) {
+            long maxExpectedWindow = currentGameTime + Config.boardRotationTicks();
+            return this.nextRotationGameTime > maxExpectedWindow;
+        }
+        return false;
+    }
+
     public void rotateContracts(Level level, long currentGameTime) {
-        int poolSize = Config.BOARD_POOL_SIZE.getAsInt();
-        int rotationInterval = Config.BOARD_ROTATION_TICKS.getAsInt();
+        int poolSize = Config.boardPoolSize();
+        int rotationInterval = Config.boardRotationTicks();
 
         List<BountyContract> generated = BountyGenerator.generatePool(level.getRandom(), poolSize);
         this.contracts.clear();
         this.contracts.addAll(generated);
         this.initialized = true;
+        this.customSchedulePinned = false;
         this.nextRotationGameTime = currentGameTime + rotationInterval;
         markUpdated();
+    }
+
+    public void forceRotate(Level level) {
+        if (!level.isClientSide()) {
+            rotateContracts(level, level.getGameTime());
+        }
     }
 
     public List<BountyContract> contracts() {
@@ -92,6 +112,7 @@ public class BountyBoardBlockEntity extends BlockEntity {
         this.contracts.clear();
         this.contracts.addAll(customContracts);
         this.initialized = true;
+        this.customSchedulePinned = true;
         this.nextRotationGameTime = nextRotationGameTime;
         markUpdated();
     }
@@ -134,6 +155,7 @@ public class BountyBoardBlockEntity extends BlockEntity {
         input.read(TAG_CONTRACTS, BountyContract.CODEC.listOf()).ifPresent(this.contracts::addAll);
         this.nextRotationGameTime = input.getLongOr(TAG_NEXT_ROTATION, -1L);
         this.initialized = input.getBooleanOr(TAG_INITIALIZED, !this.contracts.isEmpty());
+        this.customSchedulePinned = false;
     }
 
     @Override
