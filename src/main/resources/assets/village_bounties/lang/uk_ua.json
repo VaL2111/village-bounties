@@ -113,6 +113,7 @@
   "message.village_bounties.medallion.success": "Повернення до прив'язаної Дошки контрактів успішне!",
   "message.village_bounties.medallion.board_missing": "Прив'язана Дошка контрактів більше не існує!",
   "message.village_bounties.medallion.obstructed": "Місце біля прив'язаної Дошки контрактів заблоковане!",
+  "message.village_bounties.medallion.interrupted": "Концентрацію повернення перервано через отримання шкоди!",
 
   "village_bounties.configuration.title": "Налаштування Village Bounties",
   "village_bounties.configuration.section.village_bounties.local.toml": "Параметри Village Bounties",

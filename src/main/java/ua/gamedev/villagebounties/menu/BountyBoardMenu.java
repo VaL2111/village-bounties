@@ -161,7 +161,7 @@ public class BountyBoardMenu extends AbstractContainerMenu {
 
     public List<BountyContract> availableContracts() {
         Level level = this.player.level();
-        if (level.getBlockEntity(this.boardPos) instanceof BountyBoardBlockEntity board) {
+        if (level.getBlockEntity(this.boardPos) instanceof BountyBoardBlockEntity board && board.isInitialized()) {
             return board.contracts();
         }
         return this.fallbackContracts;

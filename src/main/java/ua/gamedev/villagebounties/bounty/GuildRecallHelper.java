@@ -5,9 +5,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -184,6 +186,10 @@ public final class GuildRecallHelper {
                 SoundSource.PLAYERS,
                 0.8F,
                 1.1F
+        );
+        player.sendOverlayMessage(
+                Component.translatable("message.village_bounties.medallion.interrupted")
+                        .withStyle(ChatFormatting.RED)
         );
         return true;
     }

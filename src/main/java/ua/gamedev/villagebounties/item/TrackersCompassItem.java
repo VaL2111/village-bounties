@@ -94,7 +94,9 @@ public class TrackersCompassItem extends Item {
         if (!(entity instanceof ServerPlayer serverPlayer)) {
             return;
         }
-        if (slot != EquipmentSlot.MAINHAND && slot != EquipmentSlot.OFFHAND) {
+        boolean heldInHands = slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND;
+        boolean uninitialized = !stack.has(ModDataComponents.COMPASS_TARGET.get());
+        if (!heldInHands && !uninitialized) {
             return;
         }
 
@@ -104,7 +106,7 @@ public class TrackersCompassItem extends Item {
                 ? ENTITY_TRACK_REFRESH_TICKS
                 : VILLAGE_TRACK_REFRESH_TICKS;
 
-        if (gameTime % interval == 0L || (current.targetPos().isEmpty() && gameTime % 40L == 0L)) {
+        if (uninitialized || gameTime % interval == 0L || (current.targetPos().isEmpty() && gameTime % 40L == 0L)) {
             CompassTarget refreshed = BountyCompassHelper.refreshTargetInPlace(serverPlayer, stack);
             syncNeedleTracker(stack, refreshed);
         }

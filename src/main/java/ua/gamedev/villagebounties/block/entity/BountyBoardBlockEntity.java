@@ -86,6 +86,10 @@ public class BountyBoardBlockEntity extends BlockEntity {
         }
     }
 
+    public boolean isInitialized() {
+        return this.initialized;
+    }
+
     public List<BountyContract> contracts() {
         return Collections.unmodifiableList(this.contracts);
     }

@@ -3,11 +3,11 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "village_bounties:village_guild_post",
-        "processors": "minecraft:empty",
+        "location": "village_bounties:village_guild_post_taiga",
+        "processors": "minecraft:mossify_10_percent",
         "projection": "rigid"
       },
-      "weight": 6
+      "weight": 8
     },
     {
       "element": {
