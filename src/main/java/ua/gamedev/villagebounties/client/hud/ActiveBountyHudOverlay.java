@@ -81,7 +81,7 @@ public final class ActiveBountyHudOverlay {
         Component headerTitle = Component.translatable(
                 "gui.village_bounties.hud.title",
                 activeBounties.size(),
-                Config.MAX_ACTIVE_BOUNTIES.getAsInt()
+                Config.maxActiveBounties()
         );
         String keyHint = "[" + ModKeyMappings.TOGGLE_HUD.getTranslatedKeyMessage().getString() + "]";
         int keyHintW = font.width(keyHint);

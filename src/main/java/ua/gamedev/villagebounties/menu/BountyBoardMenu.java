@@ -184,7 +184,7 @@ public class BountyBoardMenu extends AbstractContainerMenu {
     }
 
     public int maxActiveBounties() {
-        return Config.MAX_ACTIVE_BOUNTIES.getAsInt();
+        return Config.maxActiveBounties();
     }
 
     @Override

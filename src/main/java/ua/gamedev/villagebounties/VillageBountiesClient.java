@@ -18,6 +18,7 @@ import ua.gamedev.villagebounties.client.hud.ActiveBountyHudOverlay;
 import ua.gamedev.villagebounties.client.key.ModKeyMappings;
 import ua.gamedev.villagebounties.client.screen.BountyBoardScreen;
 import ua.gamedev.villagebounties.client.screen.GuildShopScreen;
+import ua.gamedev.villagebounties.client.screen.SatchelScreen;
 import ua.gamedev.villagebounties.registry.ModMenus;
 
 @Mod(value = VillageBounties.MODID, dist = Dist.CLIENT)
@@ -31,6 +32,7 @@ public class VillageBountiesClient {
     static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.BOUNTY_BOARD.get(), BountyBoardScreen::new);
         event.register(ModMenus.GUILD_SHOP.get(), GuildShopScreen::new);
+        event.register(ModMenus.QUARTERMASTERS_SATCHEL.get(), SatchelScreen::new);
     }
 
     @SubscribeEvent

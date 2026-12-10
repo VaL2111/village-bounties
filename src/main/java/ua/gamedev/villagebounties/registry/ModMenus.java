@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import ua.gamedev.villagebounties.VillageBounties;
 import ua.gamedev.villagebounties.menu.BountyBoardMenu;
 import ua.gamedev.villagebounties.menu.GuildShopMenu;
+import ua.gamedev.villagebounties.menu.SatchelMenu;
 
 public final class ModMenus {
     public static final DeferredRegister<MenuType<?>> MENUS =
@@ -19,6 +20,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<GuildShopMenu>> GUILD_SHOP =
             MENUS.register("guild_shop", () -> IMenuTypeExtension.create(GuildShopMenu::fromNetwork));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SatchelMenu>> QUARTERMASTERS_SATCHEL =
+            MENUS.register("quartermasters_satchel", () -> IMenuTypeExtension.create(SatchelMenu::fromNetwork));
 
     private ModMenus() {
     }

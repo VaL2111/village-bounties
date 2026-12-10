@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "village_bounties:item/trackers_compass_04"
+  }
+}
