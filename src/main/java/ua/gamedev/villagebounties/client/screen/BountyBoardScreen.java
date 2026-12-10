@@ -1,5 +1,6 @@
 package ua.gamedev.villagebounties.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -9,6 +10,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -629,7 +631,7 @@ public class BountyBoardScreen extends AbstractContainerScreen<BountyBoardMenu> 
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             int total = currentEntryCount();
             int listAbsX = this.leftPos + LIST_X + 2;
             int listAbsY = this.topPos + LIST_Y + 2;
@@ -652,6 +654,30 @@ public class BountyBoardScreen extends AbstractContainerScreen<BountyBoardMenu> 
             }
         }
         return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        int total = currentEntryCount();
+        if (total > 1) {
+            if (event.key() == InputConstants.KEY_UP && this.selectedIndex > 0) {
+                this.selectedIndex--;
+                if (this.selectedIndex < this.scrollOffset) {
+                    this.scrollOffset = this.selectedIndex;
+                }
+                refreshWidgets();
+                return true;
+            }
+            if (event.key() == InputConstants.KEY_DOWN && this.selectedIndex < total - 1) {
+                this.selectedIndex++;
+                if (this.selectedIndex >= this.scrollOffset + VISIBLE_ROWS) {
+                    this.scrollOffset = this.selectedIndex - VISIBLE_ROWS + 1;
+                }
+                refreshWidgets();
+                return true;
+            }
+        }
+        return super.keyPressed(event);
     }
 
     @Override

@@ -113,6 +113,7 @@
   "message.village_bounties.medallion.success": "Recalled to the bound Bounty Board!",
   "message.village_bounties.medallion.board_missing": "The bound Bounty Board no longer exists!",
   "message.village_bounties.medallion.obstructed": "Destination around the bound Bounty Board is obstructed!",
+  "message.village_bounties.medallion.interrupted": "Recall concentration interrupted by damage!",
 
   "village_bounties.configuration.title": "Village Bounties Configs",
   "village_bounties.configuration.section.village_bounties.local.toml": "Village Bounties Settings",

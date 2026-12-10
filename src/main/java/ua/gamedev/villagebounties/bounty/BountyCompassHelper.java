@@ -139,7 +139,9 @@ public final class BountyCompassHelper {
     }
 
     public static Optional<LivingEntity> findNearestHuntTargetEntity(ServerPlayer player) {
-        return findNearestHuntTargetEntity(player, Config.compassEntitySearchRadius(), true);
+        double radius = Config.compassEntitySearchRadius();
+        return findNearestHuntTargetEntity(player, radius, true)
+                .or(() -> findNearestHuntTargetEntity(player, radius, false));
     }
 
     public static Optional<LivingEntity> findNearestHuntTargetEntity(
