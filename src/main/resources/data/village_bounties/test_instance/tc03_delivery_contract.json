@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "village_bounties:tc03_delivery_contract",
+  "max_ticks": 100,
+  "required": true,
+  "setup_ticks": 1,
+  "structure": "village_bounties:gametest_arena"
+}

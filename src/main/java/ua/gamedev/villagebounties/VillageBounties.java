@@ -7,6 +7,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
+import ua.gamedev.villagebounties.gametest.VillageBountiesGameTests;
 import ua.gamedev.villagebounties.registry.ModAttachments;
 import ua.gamedev.villagebounties.registry.ModBlockEntities;
 import ua.gamedev.villagebounties.registry.ModBlocks;
@@ -35,6 +36,7 @@ public class VillageBounties {
         ModDataComponents.register(modEventBus);
         ModUtilityItems.register(modEventBus);
         ModMenus.register(modEventBus);
+        VillageBountiesGameTests.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
